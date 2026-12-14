@@ -1,0 +1,37 @@
+# Student Gradebook
+
+# 1. Dictionary with 5 students
+
+grade_book = {
+    "Frank": 89,
+    "Trevor": 97,
+    "Michael": 58,
+    "Ellie": 72,
+    "Joel": 48
+}
+
+# 2. Function loop to calculate average grade
+
+total_score = 0
+for score in grade_book.values():
+    total_score += score
+average = total_score / len(grade_book)
+print(f"Class Average: {average:.2f}")
+
+# 3. Highest and lowest scores and students
+
+highest_score = max(grade_book, key=grade_book.get)
+lowest_score = min(grade_book, key=grade_book.get)
+
+print(f"Highest Score: {highest_score} {grade_book[highest_score]}")
+print(f"Lowest Score: {lowest_score} {grade_book[lowest_score]}")
+
+#  4. User input
+
+search_name = input("\nEnter a student's name: ").strip()
+result = grade_book.get(search_name, "Student not found")
+
+if isinstance(result, int):
+    print(f"{search_name}'s grade: {result}")
+else:
+    print(result)
